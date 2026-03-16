@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Lily</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Georgia", "Times New Roman", serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #2a123f 0%, #12071d 45%, #06030a 100%);
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,.8), transparent),
+        radial-gradient(1px 1px at 90px 80px, rgba(255,255,255,.7), transparent),
+        radial-gradient(1.5px 1.5px at 160px 120px, rgba(255,255,255,.8), transparent),
+        radial-gradient(2px 2px at 220px 40px, rgba(255,255,255,.7), transparent),
+        radial-gradient(1px 1px at 300px 160px, rgba(255,255,255,.7), transparent);
+      background-size: 350px 220px;
+      animation: drift 18s linear infinite;
+      opacity: .65;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(0); }
+      to { transform: translateY(-30px); }
+    }
+
+    .glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: rgba(183, 126, 255, 0.12);
+      filter: blur(90px);
+      top: 10%;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(92vw, 760px);
+      padding: 48px 34px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 20px 70px rgba(0,0,0,0.45);
+      text-align: center;
+    }
+
+    .moon {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff7d6, #f3d8a1 58%, #dbb97e 100%);
+      box-shadow: 0 0 40px rgba(255, 231, 182, 0.4);
+      position: relative;
+    }
+
+    .moon::after {
+      content: "";
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(18,7,29,0.94);
+      top: 5px;
+      left: 35px;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 6vw, 4.2rem);
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .sub {
+      font-size: 1.1rem;
+      color: #eadcff;
+      margin-bottom: 28px;
+      opacity: .9;
+    }
+
+    .message {
+      font-size: 1.15rem;
+      line-height: 1.9;
+      color: #f8efff;
+      max-width: 620px;
+      margin: 0 auto 28px;
+    }
+
+    .heart-btn {
+      border: none;
+      background: linear-gradient(135deg, #c084fc, #f472b6);
+      color: white;
+      font-size: 1rem;
+      padding: 14px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(244, 114, 182, 0.3);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .heart-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 18px 35px rgba(244, 114, 182, 0.4);
+    }
+
+    .hidden-note {
+      margin-top: 22px;
+      font-size: 1.08rem;
+      color: #ffe8f5;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all .45s ease;
+      min-height: 30px;
+    }
+
+    .hidden-note.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer {
+      margin-top: 28px;
+      font-size: .95rem;
+      color: rgba(255,255,255,.7);
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        padding: 36px 22px;
+      }
+
+      .message {
+        font-size: 1.02rem;
+        line-height: 1.75;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="glow"></div>
+
+  <main class="card">
+    <img class="moon" src="https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1200&auto=format&fit=crop" alt="dark fantasy moon" style="object-fit:cover;"/>
+    <h1>For Lily</h1>
+    <p class="sub">A little corner of the universe made just for you.</p>
+
+    <p class="message">
+      Lily, I wanted to make something you could open and keep that says what I feel in a way I’ll never get tired of saying.
+      You make my life feel softer, warmer, and brighter. Being with you feels like finding peace and excitement all at once.
+      I love your heart, your presence, your smile, and the way you make even ordinary moments feel unforgettable.
+      You mean more to me than I could ever fit into one page, but this is a start.
+      I love you.
+    </p>
+
+    <button class="heart-btn" onclick="revealNote()">Click here, Lily ♡</button>
+    <div id="note" class="hidden-note">And if you ever forget for even a second, come back here and let me remind you all over again.</div>
+
+    <div class="footer">Made with love by Horacio</div>
+  </main>
+
+  <script>
+    function revealNote() {
+      document.getElementById('note').classList.add('show');
+    }
+  </script>
+</body>
+</html>
